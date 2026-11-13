@@ -281,7 +281,7 @@ def validate_and_clean(df, date_format=None):
         elif pd.isna(parsed_dates.loc[index]):
             reasons.append("Invalid date")
             error_counts["invalid_date"] += 1
-        elif parsed_dates.loc[index] > today:
+        elif parsed_dates.loc[index].normalize() > today:
             reasons.append("Future date")
             error_counts["future_date"] += 1
         amount_missing = (
